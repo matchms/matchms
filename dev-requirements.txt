@@ -171,7 +171,7 @@ python-discovery==1.6.1
     # via virtualenv
 pywin32-ctypes==0.2.3 ; platform_machine != 'ppc64le' and platform_machine != 's390x' and sys_platform == 'win32'
     # via keyring
-pyyaml==6.0.3
+pyyaml==6.0.4
     # via
     #   matchms
     #   pre-commit
