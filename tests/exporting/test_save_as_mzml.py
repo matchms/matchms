@@ -1,3 +1,4 @@
+import logging
 import os
 import numpy as np
 import pytest
@@ -258,3 +259,12 @@ def test_save_spectra_dispatches_mzml_extension(tmp_path):
     loaded = list(load_from_mzml(filename))
     assert len(loaded) == 1
     assert loaded[0].get("precursor_mz") == 301.2
+
+
+def test_save_spectra_repeating_ids(tmp_path, caplog):
+    spectrum = _spectrum({"precursor_mz": 301.2, "charge": 1, "id": "scan=1"})
+    filename = tmp_path / "dispatch.mzml"
+
+    with caplog.at_level(logging.WARNING):
+        save_spectra([spectrum, spectrum], str(filename))
+    assert "repeating ids" in caplog.text
