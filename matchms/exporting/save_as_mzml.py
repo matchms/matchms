@@ -114,6 +114,11 @@ def save_as_mzml(
         for index, spectrum in enumerate(spectra)
     ]
     ms_levels = {arguments["params"][0]["ms level"] for arguments in spectrum_arguments}
+    ids = [spectrum_argument["id"] for spectrum_argument in spectrum_arguments]
+    if len(set(ids)) != len(ids):
+        logger.warning(
+            f"There are repeating ids in the mzml file saved as {filename}, this is not allowed for the mzml format"
+        )
 
     with open(filename, "wb") as file, MzMLWriter(file, close=False) as writer:
         _write_header(writer, ms_levels)
