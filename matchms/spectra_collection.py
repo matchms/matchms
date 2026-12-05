@@ -225,6 +225,11 @@ class SpectraCollection(Sequence[Spectrum]):
             return np.arange(len(self))[idx]
 
         arr = np.asarray(idx)
+        if arr.dtype.kind in "US":
+            raise TypeError(
+                f"Spectra are selected by position, not by name: {idx!r}. Use an int, a slice, "
+                "a list of ints or a boolean mask. Use collection.metadata[name] to get a metadata column."
+            )
         if arr.dtype == bool:
             if arr.shape[0] != len(self):
                 raise ValueError(
