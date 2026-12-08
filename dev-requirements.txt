@@ -119,7 +119,7 @@ packaging==26.3
     #   matplotlib
     #   pytest
     #   twine
-pandas==3.0.6
+pandas==3.1.2
     # via matchms
 pickydict==0.5.0
     # via matchms
