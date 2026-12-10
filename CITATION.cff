@@ -1,162 +1,222 @@
-# This CITATION.cff file was generated with cffinit.
-# Visit https://bit.ly/cffinit to generate yours today!
-
 cff-version: 1.2.0
 title: matchms
 message: >-
-  If you use this software, please cite the referenced
-  paper.
+  If you use matchms in your research, please cite the preferred
+  citation below. For versions prior to 1.0, you may also cite the
+  original 2020 software paper. For spectral library cleaning and
+  filtering workflows, see the 2024 paper listed under references.
 type: software
+license: Apache-2.0
+repository-code: 'https://github.com/matchms/matchms'
+url: 'https://matchms.readthedocs.io/'
+abstract: >-
+  matchms is an open-source Python library for large-scale processing
+  and comparison of tandem mass spectra (MS/MS). It provides data
+  structures for individual spectra and spectral collections,
+  reproducible workflows for metadata harmonization and spectral
+  filtering, scalable spectral similarity calculations, spectral
+  library searching, and embedding-based spectral retrieval. Its
+  modular architecture and consistent interfaces provide an extensible
+  computational foundation for method and software development in
+  computational mass spectrometry.
+keywords:
+  - Python
+  - mass spectrometry
+  - tandem mass spectrometry
+  - computational mass spectrometry
+  - metabolomics
+  - spectral processing
+  - spectral similarity
+  - spectral library search
+  - molecular networking
+  - machine learning
+  - research software
+# Project-level software authors, alphabetically by full family name.
 authors:
-  - affiliation: Netherlands eScience Center
-    family-names: Huber
+  - family-names: Huber
     given-names: Florian
-    orcid: 'https://orcid.org/0000-0002-3535-9406'
-  - affiliation: Wageningen University and Research
-    family-names: Hooft
-    name-particle: van der
-    given-names: Justin J. J.
-    orcid: 'https://orcid.org/0000-0002-9340-5511'
-  - affiliation: Netherlands eScience Center
-    family-names: Spaaks
-    given-names: Jurriaan H.
-    orcid: 'https://orcid.org/0000-0002-7064-4069'
-  - affiliation: Netherlands eScience Center
-    family-names: Diblen
-    given-names: Faruk
-    orcid: 'https://orcid.org/0000-0002-0989-929X'
-  - affiliation: Netherlands eScience Center
-    family-names: Verhoeven
-    given-names: Stefan
-    orcid: 'https://orcid.org/0000-0002-5821-2060'
-  - affiliation: Netherlands eScience Center
-    family-names: Geng
-    given-names: Cunliang
-    orcid: 'https://orcid.org/0000-0002-1409-8358'
-  - affiliation: Netherlands eScience Center
-    family-names: Meijer
-    given-names: Christiaan
-    orcid: 'https://orcid.org/0000-0002-5529-5761'
-  - affiliation: University of Glasgow
-    family-names: Rogers
-    given-names: Simon
-    orcid: 'https://orcid.org/0000-0003-3578-4477'
-  - affiliation: Netherlands eScience Center
-    family-names: Belloum
-    given-names: Adam
-    orcid: 'https://orcid.org/0000-0001-6306-6937'
-  - affiliation: Netherlands eScience Center
-    family-names: Spreeuw
-    given-names: Hanno
-    orcid: 'https://orcid.org/0000-0002-5057-0322'
-  - affiliation: University of Glasgow
-    family-names: Villanueva Castilla
-    given-names: Efrain Manuel
-    orcid: 'https://orcid.org/0000-0001-7665-3575'
-  - affiliation: University of Glasgow
-    family-names: Ashouritaklimi
-    given-names: Kianoosh
-    orcid: 'https://orcid.org/0000-0001-6317-3193'
-  - affiliation: Netherlands eScience Center
-    family-names: de Jonge
-    given-names: Niek
+    affiliation: 'University of Applied Sciences Düsseldorf'
+    orcid: 'https://orcid.org/0000-0002-3535-9406
+  - family-names: Pollmann
+    given-names: Julian
+    affiliation: 'University of Applied Sciences Düsseldorf'
+    orcid: 'https://orcid.org/0009-0004-3784-0019'
+  - family-names: de Jonge
+    given-names: Niek F.
+    affiliation: 'Wageningen University & Research'
     orcid: 'https://orcid.org/0000-0002-3054-6210'
-  - affiliation: Research Centre for Toxic Compounds in the Environment
-    family-names: Hecht
-    given-names: Helge
-    orcid: 'https://orcid.org/0000-0001-6744-996X'
-  - affiliation: 'ICS, Masaryk University'
-    family-names: Skoryk
-    given-names: Maksym
-    orcid: 'https://orcid.org/0000-0003-2056-8018'
-  - affiliation: Research Centre for Toxic Compounds in the Environment
-    family-names: Ahmad
+  - family-names: Ahmad
     given-names: Zargham
     orcid: 'https://orcid.org/0000-0002-6096-224X'
-  - affiliation: Jožef Stefan Institute
-    family-names: Piciga
+  - family-names: Ashouritaklimi
+    given-names: Kianoosh
+    orcid: 'https://orcid.org/0000-0001-6317-3193'
+  - family-names: Belloum
+    given-names: Adam
+    orcid: 'https://orcid.org/0000-0001-6306-6937'
+  - family-names: Bushuiev
+    given-names: Roman
+    affiliation: 'Institute of Organic Chemistry and Biochemistry of the Czech Academy of Sciences; Czech Technical University'
+    orcid: 'https://orcid.org/0000-0003-1769-1509'
+  - family-names: Cappelletti
+    given-names: Luca
+    affiliation: 'University of Fribourg; Swiss Institute of Bioinformatics'
+    orcid: 'https://orcid.org/0000-0002-1269-2038'
+  - family-names: Diblen
+    given-names: Faruk
+    orcid: 'https://orcid.org/0000-0002-0989-929X'
+  - family-names: Geng
+    given-names: Cunliang
+    orcid: 'https://orcid.org/0000-0002-1409-8358'
+  - family-names: Hecht
+    given-names: Helge
+    affiliation: 'RECETOX, Masaryk University'
+    orcid: 'https://orcid.org/0000-0001-6744-996X''
+  - family-names: Khushi
+    alias: starkhushi
+    website: https://github.com/starkhushi
+  - family-names: Meijer
+    given-names: Christiaan
+    orcid: 'https://orcid.org/0000-0002-5529-5761'
+  - family-names: Onoprishvili
+    given-names: Tornike
+    affiliation: Independent researcher
+  - family-names: Piciga
     given-names: Aleksander
-  - affiliation: 'Institute of Molecular Systems Biology, ETH Zürich'
-    family-names: Rutz
+  - family-names: Rogers
+    given-names: Simon
+    orcid: 'https://orcid.org/0000-0003-3578-4477'
+  - family-names: Rutz
     given-names: Adriano
+    affiliation: 'ETH Zurich'
     orcid: 'https://orcid.org/0000-0003-0443-9902'
-  - affiliation: 'HSD, University of Applied Sciences Düsseldorf'
-    family-names: Pollmann
-    given-names: Julian
-repository-code: 'https://github.com/matchms/matchms'
-abstract: >-
-  Python library for fuzzy comparison of mass spectrum data
-  and other Python objects.
-keywords:
-  - python
-  - similarity measures
-  - mass spectrometry
-  - fuzzy matching
-  - fuzzy search
-license: Apache-2.0
+  - family-names: Skoryk
+    given-names: Maksym
+    orcid: 'https://orcid.org/0000-0003-2056-8018'
+  - family-names: Spaaks
+    given-names: Jurriaan H.
+    orcid: 'https://orcid.org/0000-0002-7064-4069'
+  - family-names: Spreeuw
+    given-names: Hanno
+    orcid: 'https://orcid.org/0000-0002-5057-0322'
+  - family-names: van der Hooft
+    given-names: Justin J. J.
+    affiliation: 'Wageningen University & Research; University of Johannesburg'
+    orcid: 'https://orcid.org/0000-0002-9340-5511'
+  - family-names: Verhoeven
+    given-names: Stefan
+    orcid: 'https://orcid.org/0000-0002-5821-2060'
+  - family-names: Villanueva Castilla
+    given-names: Efraín Manuel
+    orcid: 'https://orcid.org/0000-0001-7665-3575'
 preferred-citation:
   type: article
+  status: preprint
+  title: 'Matchms 1.0 - A Python library for large-scale processing and comparisons of tandem mass spectra'
   authors:
-    - family-names: Huber
-      given-names: Florian
-      orcid: 'https://orcid.org/0000-0002-3535-9406'
-      affiliation: Netherlands eScience Center
-      address: 'Science Park 140, 1098XG Amsterdam, The Netherlands'
-    - family-names: Verhoeven
-      given-names: Stefan
-      orcid: 'https://orcid.org/0000-0002-5821-2060'
-      affiliation: Netherlands eScience Center
-      address: 'Science Park 140, 1098XG Amsterdam, The Netherlands'
-    - family-names: Meijer
-      given-names: Christiaan
-      orcid: 'https://orcid.org/0000-0002-5529-5761'
-      affiliation: Netherlands eScience Center
-      address: 'Science Park 140, 1098XG Amsterdam, The Netherlands'
-    - family-names: Spreeuw
-      given-names: Hanno
-      orcid: 'https://orcid.org/0000-0002-5057-0322'
-      affiliation: Netherlands eScience Center
-      address: 'Science Park 140, 1098XG Amsterdam, The Netherlands'
-    - family-names: Villanueva Castilla
-      given-names: Efraín Manuel
-      orcid: 'https://orcid.org/0000-0001-7665-3575'
-      affiliation: 'School of Computing Science, University of Glasgow'
-      address: 'Glasgow, United Kingdom'
-    - family-names: Geng
-      given-names: Cunliang
-      orcid: 'https://orcid.org/0000-0002-1409-8358'
-      affiliation: Netherlands eScience Center
-      address: 'Science Park 140, 1098XG Amsterdam, The Netherlands'
+    - family-names: Pollmann
+      given-names: Julian
+      orcid: 'https://orcid.org/0009-0004-3784-0019'
+    - family-names: de Jonge
+      given-names: Niek F.
+      orcid: 'https://orcid.org/0000-0002-3054-6210'
+    - family-names: Cappelletti
+      given-names: Luca
+      orcid: 'https://orcid.org/0000-0002-1269-2038'
+    - family-names: Bushuiev
+      given-names: Roman
+      orcid: 'https://orcid.org/0000-0003-1769-1509'
+    - family-names: Rutz
+      given-names: Adriano
+      orcid: 'https://orcid.org/0000-0003-0443-9902'
+    - family-names: Torres Ortega
+      given-names: Rosina
+      orcid: 'https://orcid.org/0000-0003-4439-6740'
+    - family-names: Onoprishvili
+      given-names: Tornike
+    - family-names: Visani
+      given-names: Marco
+      orcid: 'https://orcid.org/0000-0002-3211-9423'
+    - family-names: Allard
+      given-names: Pierre-Marie
+      orcid: 'https://orcid.org/0000-0003-3389-2191'
     - family-names: van der Hooft
       given-names: Justin J. J.
       orcid: 'https://orcid.org/0000-0002-9340-5511'
-      affiliation: 'Bioinformatics Group, Plant Sciences Group, University of Wageningen'
-      address: 'Wageningen, the Netherlands'
-    - family-names: Rogers
-      given-names: Simon
-      orcid: 'https://orcid.org/0000-0003-3578-4477'
-      affiliation: 'School of Computing Science, University of Glasgow'
-      address: 'Glasgow, United Kingdom'
-    - family-names: Belloum
-      given-names: Adam
-      orcid: 'https://orcid.org/0000-0001-6306-6937'
-      affiliation: Netherlands eScience Center
-      address: 'Science Park 140, 1098XG Amsterdam, The Netherlands'
-    - family-names: Diblen
-      given-names: Faruk
-      orcid: 'https://orcid.org/0000-0002-0989-929X'
-      affiliation: Netherlands eScience Center
-      address: 'Science Park 140, 1098XG Amsterdam, The Netherlands'
-    - family-names: Spaaks
-      given-names: Jurriaan H.
-      orcid: 'https://orcid.org/0000-0002-7064-4069'
-      affiliation: Netherlands eScience Center
-      address: 'Science Park 140, 1098XG Amsterdam, The Netherlands'
-    - family-names: Pollmann
-      given-names: Julian
-      affiliation: 'HSD, University of Applied Sciences Düsseldorf'
-      address: 'Münsterstraße 156, 40476 Düsseldorf, Germany'
-  title: matchms - processing and similarity evaluation of mass spectrometry data.
-  journal: Journal of Open Source Software
-  year: 2020
-  doi: 10.21105/joss.02411
+    - family-names: Hecht
+      given-names: Helge
+      orcid: 'https://orcid.org/0000-0001-6744-996X'
+    - family-names: Huber
+      given-names: Florian
+      orcid: 'https://orcid.org/0000-0002-3535-9406'
+  journal: ChemRxiv
+  year: 2026
+  doi: '10.26434/chemrxiv.15013584/v1'
+  url: 'https://doi.org/10.26434/chemrxiv.15013584/v1'
+references:
+  - type: article
+    title: 'matchms - processing and similarity evaluation of mass spectrometry data.'
+    authors:
+      - family-names: Huber
+        given-names: Florian
+        orcid: 'https://orcid.org/0000-0002-3535-9406'
+      - family-names: Verhoeven
+        given-names: Stefan
+        orcid: 'https://orcid.org/0000-0002-5821-2060'
+      - family-names: Meijer
+        given-names: Christiaan
+        orcid: 'https://orcid.org/0000-0002-5529-5761'
+      - family-names: Spreeuw
+        given-names: Hanno
+        orcid: 'https://orcid.org/0000-0002-5057-0322'
+      - family-names: Villanueva Castilla
+        given-names: Efraín Manuel
+        orcid: 'https://orcid.org/0000-0001-7665-3575'
+      - family-names: Geng
+        given-names: Cunliang
+        orcid: 'https://orcid.org/0000-0002-1409-8358'
+      - family-names: van der Hooft
+        given-names: Justin J. J.
+        orcid: 'https://orcid.org/0000-0002-9340-5511'
+      - family-names: Rogers
+        given-names: Simon
+        orcid: 'https://orcid.org/0000-0003-3578-4477'
+      - family-names: Belloum
+        given-names: Adam
+        orcid: 'https://orcid.org/0000-0001-6306-6937'
+      - family-names: Diblen
+        given-names: Faruk
+        orcid: 'https://orcid.org/0000-0002-0989-929X'
+      - family-names: Spaaks
+        given-names: Jurriaan H.
+        orcid: 'https://orcid.org/0000-0002-7064-4069'
+    journal: Journal of Open Source Software
+    year: 2020
+    volume: 5
+    issue: 52
+    start: 2411
+    doi: '10.21105/joss.02411'
+  - type: article
+    title: 'Reproducible MS/MS library cleaning pipeline in matchms'
+    authors:
+      - family-names: de Jonge
+        given-names: Niek F.
+        orcid: 'https://orcid.org/0000-0002-3054-6210'
+      - family-names: Hecht
+        given-names: Helge
+        orcid: 'https://orcid.org/0000-0001-6744-996X'
+      - family-names: Strobel
+        given-names: Michael
+      - family-names: Wang
+        given-names: Mingxun
+      - family-names: van der Hooft
+        given-names: Justin J. J.
+        orcid: 'https://orcid.org/0000-0002-9340-5511'
+      - family-names: Huber
+        given-names: Florian
+        orcid: 'https://orcid.org/0000-0002-3535-9406'
+    journal: Journal of Cheminformatics
+    year: 2024
+    volume: 16
+    start: 88
+    doi: '10.1186/s13321-024-00878-1'
