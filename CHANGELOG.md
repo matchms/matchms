@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## Unpublished
 
 ### Fixed
+- `SpectraCollection[...]` raises a `TypeError` that points to `collection.metadata[...]` when it gets a metadata column name or other strings. Before, a name gave `ValueError: invalid literal for int()`, and digit strings such as `["1", "0"]` selected rows [#1059](https://github.com/matchms/matchms/issues/1059).
 - Corrected wrong order of mz_power and intensity_power in `CosineBlink` [#1060](https://github.com/matchms/matchms/pull/1060).
 
 ## [1.0.0] - 2026-11-19

@@ -420,6 +420,23 @@ def test_getitem_invalid_row_mask_length_raises(collection):
         _ = collection[mask, 100.0:200.0]
 
 
+@pytest.mark.parametrize(
+    "idx",
+    [
+        "compound_name",
+        ["compound_name"],
+        "1",
+        ["1", "0"],
+        np.array(["compound_name"]),
+        ("compound_name", slice(100.0, 200.0)),
+    ],
+)
+def test_getitem_name_raises_type_error(collection, idx):
+    # A metadata column name is not a row selector. Digit strings are not row positions.
+    with pytest.raises(TypeError, match=r"collection\.metadata\[name\]"):
+        _ = collection[idx]
+
+
 def test_iteration_after_2d_slice_returns_spectrum_objects(collection):
     sub_col = collection[:, 100.0:150.0]
     spectra = list(sub_col)
