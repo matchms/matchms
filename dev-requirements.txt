@@ -211,7 +211,7 @@ six==1.17.0
     #   python-dateutil
 sqlalchemy==2.0.54
     # via psims
-testfixtures==12.4.0
+testfixtures==12.5.0
 threadpoolctl==3.7.0
     # via scikit-learn
 tomli==2.4.1 ; python_full_version <= '3.11'
