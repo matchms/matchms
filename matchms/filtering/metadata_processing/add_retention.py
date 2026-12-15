@@ -112,7 +112,8 @@ def _safe_convert_to_float(retention_time: Any) -> float | None:
         if match and len(match.groups()) == 2:
             value = match.group(1)
             unit = match.group(2)
-            return float(value) * conversion[unit]
+            retention = float(value) * conversion[unit]
+            return retention if retention >= 0 else None
 
     try:
         retention_time = float(retention_time)

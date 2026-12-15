@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 - Corrected wrong order of mz_power and intensity_power in `CosineBlink` [#1060](https://github.com/matchms/matchms/pull/1060).
+- Negative retention times given with a unit (e.g. `-1.5 min`) are no longer stored by `add_retention_time`; they now give `None` like negative numbers without a unit [#1063](https://github.com/matchms/matchms/pull/1063).
 
 ## [1.0.0] - 2026-11-19
 

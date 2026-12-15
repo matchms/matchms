@@ -17,6 +17,8 @@ from ..builder_spectrum import SpectrumBuilder
         [{"retentiontime": -1}, None],
         [{"retentiontime": "-1"}, None],
         [{"rt": "4.810467 min"}, 288.62802],
+        [{"rt": "-4.8 min"}, None],
+        [{"rt": "-100 s"}, None],
         [{"rt": "no retention time in min available"}, None],
         [{"rt": 200}, 200.0],
         [{"RT": 200}, 200.0],
