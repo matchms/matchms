@@ -724,6 +724,79 @@ stored. ``search_topk()`` instead returns a dedicated ``TopKResults`` object
 and should not be treated as a sparse representation of the full matrix.
 
 
+Combining scores: precursor filter followed by cosine
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+A standard library search first selects candidates with a matching precursor
+m/z and then compares only those candidates by spectral similarity. Score
+results with the same shape can be combined with boolean masks:
+
+.. code-block:: python
+
+    from matchms.importing import load_ms2_dataset
+    from matchms.similarity import CosineGreedy, PrecursorMzMatch
+
+    library = load_ms2_dataset("library.mgf")
+    queries = load_ms2_dataset("queries.mgf")
+
+    precursor_match = PrecursorMzMatch(tolerance=0.01)
+    cosine = CosineGreedy(tolerance=0.01)
+
+    precursor_scores = precursor_match.matrix(queries, library)
+    cosine_scores = cosine.matrix(queries, library)
+
+    mask = (precursor_scores["score"] == 1) & (cosine_scores["score"] > 0.7)
+    hits = cosine_scores[mask]
+
+Masks are ``ScoresMask`` objects and can be combined with ``&``, ``|``, and
+``~``. The masked result keeps the full matrix shape; all entries outside the
+mask are set to zero.
+
+The example above computes the cosine score for every query-library pair. To
+compute it only for the pairs that pass the precursor filter, give the indices
+of these pairs to ``sparse_matrix()``:
+
+.. code-block:: python
+
+    candidates = precursor_match.sparse_matrix(queries, library).to_coo("score")
+
+    cosine_scores = cosine.sparse_matrix(
+        queries,
+        library,
+        idx_row=candidates.row,
+        idx_col=candidates.col,
+    )
+    hits = cosine_scores[cosine_scores["score"] > 0.7]
+
+``sparse_matrix()`` is available for pair-based classes such as
+``CosineGreedy``, ``ModifiedCosineGreedy``, ``EntropyGreedy``,
+``PrecursorMzMatch``, and ``ParentMassMatch``. The index-based ``Cosine``,
+``ModifiedCosine``, ``Entropy``, and ``EntropySearch`` do not implement it.
+
+Rows of the score matrix correspond to the first collection (here: the
+queries) and columns to the second (the library). The row and column indices
+of the hits therefore select metadata rows directly, which gives a readable
+result table:
+
+.. code-block:: python
+
+    import pandas as pd
+
+    score = hits.to_coo("score")
+    matches = hits.to_coo("matches")
+
+    results = pd.DataFrame(
+        {
+            "query_index": score.row,
+            "compound_name": library.metadata["compound_name"].to_numpy()[score.col],
+            "smiles": library.metadata["smiles"].to_numpy()[score.col],
+            "precursor_mz": library.metadata["precursor_mz"].to_numpy()[score.col],
+            "score": score.data,
+            "matches": matches.data,
+        }
+    ).sort_values(["query_index", "score"], ascending=[True, False])
+
+
 Repeated library searches with reusable indices
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 

@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unpublished
 
+### Added
+- README example for combining scores (precursor m/z filter followed by cosine), computing scores only for selected pairs with `sparse_matrix()`, and turning `Scores` into a readable results table [#1056](https://github.com/matchms/matchms/issues/1056).
+
 ### Fixed
 - Corrected wrong order of mz_power and intensity_power in `CosineBlink` [#1060](https://github.com/matchms/matchms/pull/1060).
 
