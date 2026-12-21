@@ -3,6 +3,7 @@ from collections.abc import Generator, Iterable
 from functools import cached_property
 from typing import Self
 import numpy as np
+import numpy.typing as npt
 from scipy.sparse import coo_array, csr_array
 from tqdm.auto import tqdm
 from matchms.spectrum import Spectrum
@@ -190,7 +191,7 @@ class CSRFragmentCollection(FragmentCollection):
         array: csr_array | None = None,
         mz_precision: float = 1e-6,
         mz_rounding: str = "round",
-        index_dtype: np.dtype = np.int64,
+        index_dtype: npt.DTypeLike = np.int64,
     ):
         self._mz_decimals = _decimal_places_from_mz_precision(mz_precision)
 
@@ -223,7 +224,7 @@ class CSRFragmentCollection(FragmentCollection):
         *,
         mz_precision: float = 1e-6,
         mz_rounding: str = "round",
-        index_dtype: np.dtype | type = np.int64,
+        index_dtype: npt.DTypeLike = np.int64,
     ) -> Self:
         return cls(
             array=array,
@@ -241,7 +242,7 @@ class CSRFragmentCollection(FragmentCollection):
         *,
         mz_precision: float = 1e-6,
         mz_rounding: str = "round",
-        index_dtype: np.dtype | type = np.int64,
+        index_dtype: npt.DTypeLike = np.int64,
     ) -> Self:
         """Build a collection from the concatenated peaks of many spectra.
 

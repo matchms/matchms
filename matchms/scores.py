@@ -56,33 +56,39 @@ class ScoresMask:
         self._check_shape(other)
         if self.is_sparse and other.is_sparse:
             return self._from_coord_set(self._coord_set() & other._coord_set())
-        return ScoresMask(shape=self.shape, dense_mask=self.to_dense() & other.to_dense())
+        return type(self)(shape=self.shape, dense_mask=self.to_dense() & other.to_dense())
 
     def __or__(self, other: Self) -> Self:
         self._check_shape(other)
         if self.is_sparse and other.is_sparse:
             return self._from_coord_set(self._coord_set() | other._coord_set())
-        return ScoresMask(shape=self.shape, dense_mask=self.to_dense() | other.to_dense())
+        return type(self)(shape=self.shape, dense_mask=self.to_dense() | other.to_dense())
 
     def __invert__(self) -> Self:
-        return ScoresMask(shape=self.shape, dense_mask=~self.to_dense())
+        return type(self)(shape=self.shape, dense_mask=~self.to_dense())
 
     def _check_shape(self, other: Self) -> None:
         if self.shape != other.shape:
             raise ValueError(f"Incompatible mask shapes: {self.shape} and {other.shape}.")
 
+    def _sparse_coords(self) -> tuple[np.ndarray, np.ndarray]:
+        if self.row is None or self.col is None:
+            raise ValueError("Coordinates are only available for sparse masks.")
+        return self.row, self.col
+
     def _coord_set(self) -> set[tuple[int, int]]:
-        return set(zip(self.row.tolist(), self.col.tolist(), strict=True))
+        row, col = self._sparse_coords()
+        return set(zip(row.tolist(), col.tolist(), strict=True))
 
     def _from_coord_set(self, coords: set[tuple[int, int]]) -> Self:
         if not coords:
             row = np.array([], dtype=np.int_)
             col = np.array([], dtype=np.int_)
         else:
-            coords = sorted(coords)
-            row = np.array([r for r, _ in coords], dtype=np.int_)
-            col = np.array([c for _, c in coords], dtype=np.int_)
-        return ScoresMask(shape=self.shape, row=row, col=col)
+            ordered = sorted(coords)
+            row = np.array([r for r, _ in ordered], dtype=np.int_)
+            col = np.array([c for _, c in ordered], dtype=np.int_)
+        return type(self)(shape=self.shape, row=row, col=col)
 
 
 class Scores:
@@ -207,14 +213,14 @@ class Scores:
     def to_array(self, field: str | None = None) -> np.ndarray:
         field = self._resolve_field(field)
         value = self._data[field]
-        if self.is_sparse:
+        if isinstance(value, coo_array):
             return value.toarray()
         return value.copy()
 
     def to_coo(self, field: str | None = None) -> coo_array:
         field = self._resolve_field(field)
         value = self._data[field]
-        if self.is_sparse:
+        if isinstance(value, coo_array):
             return value
         row, col = np.nonzero(value)
         return coo_array((value[row, col], (row, col)), shape=value.shape)
@@ -290,7 +296,7 @@ class Scores:
         return self._filter_with_dense_mask(mask.to_dense())
 
     def _filter_sparse_with_sparse_mask(self, mask: ScoresMask) -> Self:
-        mask_coords = set(zip(mask.row.tolist(), mask.col.tolist(), strict=True))
+        mask_coords = mask._coord_set()
         filtered = {}
 
         for field in self.score_fields:
@@ -304,7 +310,7 @@ class Scores:
                 shape=self.shape,
             )
 
-        return Scores(filtered)
+        return type(self)(filtered)
 
     def _filter_with_dense_mask(self, mask: np.ndarray) -> Self:
         filtered = {}
@@ -316,7 +322,7 @@ class Scores:
                 filtered[field] = coo_array((arr[row, col], (row, col)), shape=self.shape)
             else:
                 filtered[field] = arr
-        return Scores(filtered)
+        return type(self)(filtered)
 
     def _resolve_field(self, field: str | None) -> str:
         if field is None:
@@ -386,7 +392,7 @@ class Scores:
             "shape": list(self.shape),
         }
 
-        payload = {
+        payload: dict[str, np.ndarray] = {
             self._METADATA_KEY: np.array(json.dumps(metadata)),
         }
 
@@ -398,10 +404,10 @@ class Scores:
                 payload[f"{field}__data"] = coo.data
         else:
             for field in self.score_fields:
-                payload[field] = self._data[field]
+                payload[field] = np.asarray(self._data[field])
 
         saver = np.savez_compressed if compressed else np.savez
-        saver(path, **payload)
+        saver(path, allow_pickle=True, **payload)
 
     @classmethod
     def load(cls, path: str | Path) -> Self:

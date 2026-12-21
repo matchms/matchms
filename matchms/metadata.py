@@ -61,8 +61,9 @@ def harmonize_metadata_values(metadata: Mapping) -> dict:
             _retention_index_keys,
         )
 
-    if metadata_filtered.get("parent"):
-        metadata_filtered["parent"] = float(metadata_filtered.get("parent"))
+    parent = metadata_filtered.get("parent")
+    if parent:
+        metadata_filtered["parent"] = float(parent)
 
     if "parent_mass" in metadata_filtered:
         metadata_filtered["parent_mass"] = _convert_parent_mass_entry_to_float(metadata_filtered.get("parent_mass"))
@@ -113,7 +114,7 @@ class Metadata:
     _key_regex_replacements = {r"\s": "_", r"[!?.,;:]": ""}
     _key_replacements = load_known_key_conversions()
 
-    def __init__(self, metadata: dict = None, matchms_key_style: bool = True):
+    def __init__(self, metadata: dict | None = None, matchms_key_style: bool = True):
         """
 
         Parameters
@@ -214,7 +215,7 @@ class Metadata:
                 converted_dict[key_conversions[key]] = self._data[key]
         return converted_dict
 
-    def __getitem__(self, key=None):
+    def __getitem__(self, key: str):
         return self.get(key)
 
     def __setitem__(self, key, newvalue):

@@ -198,8 +198,10 @@ class MetadataCollection(pd.DataFrame):
 
     @property
     def _constructor(self):
-        def _c(*args, **kwargs):
-            return MetadataCollection(*args, collection=self._collection, **kwargs)
+        def _c(data=None, *args, **kwargs):
+            # Pass `collection` positionally so that further positional arguments from pandas
+            # (e.g. index, columns) are forwarded to DataFrame instead of colliding with it.
+            return MetadataCollection(data, self._collection, *args, **kwargs)
 
         return _c
 

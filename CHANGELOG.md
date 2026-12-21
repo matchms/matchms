@@ -7,7 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unpublished
 
+### Added
+- Type checking with [ty](https://github.com/astral-sh/ty) for the core modules (`spectrum`, `fragments`, `fragment_collection`, `spectra_collection`, `metadata`, `metadata_collection`, `scores`), run in CI [#1057](https://github.com/matchms/matchms/issues/1057).
+
 ### Fixed
+- `MetadataCollection._constructor` raised `TypeError: got multiple values for argument 'collection'` when pandas passed more than one positional argument (e.g. `data, index`) [#1057](https://github.com/matchms/matchms/issues/1057).
 - Corrected wrong order of mz_power and intensity_power in `CosineBlink` [#1060](https://github.com/matchms/matchms/pull/1060).
 
 ## [1.0.0] - 2026-11-19

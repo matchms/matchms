@@ -73,6 +73,7 @@ dev = [
   "ruff>=0.14.13",
   "testfixtures>=8.3.0,<13",
   "twine>=6.2.0",
+  "ty>=1.5.0",
   "yapf>=0.43.0",
 ]
 docs = [
@@ -164,6 +165,20 @@ section-order = [
 # disable pydoc for tests
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["D"]
+
+[tool.ty.src]
+# Type checking is introduced module by module (see #1057).
+# Add a module here once `uv run ty check <module>` passes.
+include = [
+  "matchms/filtering/filter_utils/metadata_conversions.py",
+  "matchms/fragment_collection.py",
+  "matchms/fragments.py",
+  "matchms/metadata.py",
+  "matchms/metadata_collection.py",
+  "matchms/scores.py",
+  "matchms/spectra_collection.py",
+  "matchms/spectrum.py",
+]
 
 [tool.setuptools]
 py-modules = ["matchms"]
