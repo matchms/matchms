@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unpublished
 
+### Changed
+- Speed up `remove_peaks_outside_top_k`.
+
 ### Fixed
 - Corrected wrong order of mz_power and intensity_power in `CosineBlink` [#1060](https://github.com/matchms/matchms/pull/1060).
 
