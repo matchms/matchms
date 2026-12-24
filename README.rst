@@ -1153,6 +1153,13 @@ Run the linter and formatter:
     uv run ruff check --fix matchms/YOUR-MODIFIED-FILE.py
     uv run ruff format matchms/YOUR-MODIFIED-FILE.py
 
+Run the type checker on the modules listed under ``[tool.ty.src]`` in ``pyproject.toml``
+(type checking is being extended module by module):
+
+.. code-block:: console
+
+    uv run ty check
+
 Install pre-commit hooks:
 
 .. code-block:: console

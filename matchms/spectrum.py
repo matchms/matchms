@@ -67,7 +67,7 @@ class Spectrum:
     _peak_comments_mz_tolerance = 1e-05
 
     def __init__(
-        self, mz: np.array, intensities: np.array, metadata: dict | None = None, metadata_harmonization: bool = True
+        self, mz: np.ndarray, intensities: np.ndarray, metadata: dict | None = None, metadata_harmonization: bool = True
     ):
         """
 
@@ -232,7 +232,7 @@ class Spectrum:
     def losses(self) -> Fragments | None:
         return self.compute_losses()
 
-    def compute_losses(self, loss_mz_from: float = 0.0, loss_mz_to: float = None) -> Fragments | None:
+    def compute_losses(self, loss_mz_from: float = 0.0, loss_mz_to: float | None = None) -> Fragments | None:
         """This will compute the "losses", i.e. the differences between the precursor_mz and
         the individual fragment m/z values. Only losses between loss_mz_from and loss_mz_to
         will be kept.

@@ -25,6 +25,8 @@ jobs:
         run: uv run --frozen ruff check --output-format=github
       - name: Formatter
         run: uv run --frozen ruff format --check --output-format=github
+      - name: Type check
+        run: uv run --frozen ty check --output-format=github
       - name: Test with coverage (JIT enabled)
         run: |
           uv run --frozen coverage erase

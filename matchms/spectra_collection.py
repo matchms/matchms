@@ -2,7 +2,7 @@ import logging
 import os
 from collections.abc import Generator, Iterable, Iterator, Sequence
 from functools import cached_property
-from typing import Any, Self, overload
+from typing import Any, Literal, Self, overload
 import numpy as np
 import numpy.typing as npt
 import pandas as pd
@@ -129,6 +129,7 @@ class SpectraCollection(Sequence[Spectrum]):
         first = collections[0]
         mz_precision = first.mz_precision
 
+        csr_fragments: list[CSRFragmentCollection] = []
         for collection in collections:
             if collection.mz_precision != mz_precision:
                 raise ValueError(
@@ -139,10 +140,10 @@ class SpectraCollection(Sequence[Spectrum]):
                 raise TypeError(
                     "SpectraCollection.concat currently supports only CSRFragmentCollection fragment backends."
                 )
+            csr_fragments.append(collection.fragments)
 
-        first_fragments = first.fragments
-        for collection in collections[1:]:
-            fragments = collection.fragments
+        first_fragments = csr_fragments[0]
+        for fragments in csr_fragments[1:]:
             if fragments.mz_rounding != first_fragments.mz_rounding:
                 raise ValueError("All SpectraCollection objects must have identical fragment mz_rounding settings.")
             if fragments.index_dtype != first_fragments.index_dtype:
@@ -155,8 +156,8 @@ class SpectraCollection(Sequence[Spectrum]):
             sort=False,
         )
 
-        n_bins = max(collection.fragments.n_bins for collection in collections)
-        arrays = [cls._pad_fragment_array(collection.fragments.array, n_bins) for collection in collections]
+        n_bins = max(fragments.n_bins for fragments in csr_fragments)
+        arrays = [cls._pad_fragment_array(fragments.array, n_bins) for fragments in csr_fragments]
         fragments_array = vstack(arrays, format="csr")
         fragments = first_fragments.from_array(
             fragments_array,
@@ -318,9 +319,10 @@ class SpectraCollection(Sequence[Spectrum]):
 
     @cached_property
     def metadata_hashes(self):
-        return pd.util.hash_pandas_object(self._metadata, index=False).tolist()
+        # pandas.util exposes hash_pandas_object via a lazy module __getattr__, which ty reads as `object`.
+        return pd.util.hash_pandas_object(self._metadata, index=False).tolist()  # ty: ignore[not-callable]
 
-    def add_metadata(self, data, col_name: str = None, overwrite: bool = False):
+    def add_metadata(self, data, col_name: str | None = None, overwrite: bool = False):
         # TODO: must contain same sorting as present spectra/metadata. Add class bool flag, if data has been sorted?
         if isinstance(data, pd.DataFrame):
             new_metadata = data.copy()
@@ -364,7 +366,7 @@ class SpectraCollection(Sequence[Spectrum]):
         self,
         columns: str | list[str],
         inplace: bool = False,
-        errors: str = "raise",
+        errors: Literal["raise", "ignore"] = "raise",
     ):
         """Remove one or more metadata columns.
 
@@ -566,7 +568,7 @@ class SpectraCollection(Sequence[Spectrum]):
         target._clear_cache(["metadata_hashes", "spectra_hashes"])
         return target
 
-    def _clear_cache(self, keys: list[str] = None):
+    def _clear_cache(self, keys: list[str] | None = None):
         if keys is None:
             keys = ["metadata_hashes", "fragment_hashes", "spectra_hashes"]
 
@@ -855,9 +857,9 @@ class SpectraCollection(Sequence[Spectrum]):
 
         # Represent values in Jupyter nicely
         def _repr_html_():
-            return stats.style.format(
-                {"peak_counts": "{:,.2f}", "intensity_sums": "{:,.0f}", "intensity_entropy": "{:.2f}"}
-            ).to_html()
+            styler = stats.style
+            styler.format({"peak_counts": "{:,.2f}", "intensity_sums": "{:,.0f}", "intensity_entropy": "{:.2f}"})
+            return styler.to_html()
 
         stats._repr_html_ = _repr_html_
 

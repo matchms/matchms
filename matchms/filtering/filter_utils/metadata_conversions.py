@@ -103,7 +103,7 @@ def metadata_value_to_python(value):
     return value
 
 
-def metadata_row_to_dict(row: Mapping) -> dict:
+def metadata_row_to_dict(row: Mapping | pd.Series) -> dict:
     """Convert a metadata row to a plain Spectrum-style metadata dict.
 
     This provides the conversion boundary between DataFrame-backed collection

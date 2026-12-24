@@ -183,3 +183,15 @@ def test_row_to_dict_converts_missing_and_numpy_scalars():
     }
     assert isinstance(metadata["scan_number"], int)
     assert isinstance(metadata["precursor_mz"], float)
+
+
+def test_metadata_collection_constructor_accepts_positional_index():
+    """pandas may call ``_constructor(data, index)``; the index must not collide with ``collection``."""
+    collection = object()
+    metadata = MetadataCollection(pd.DataFrame({"a": [1, 2]}), collection=collection)
+
+    result = metadata._constructor({"a": [3, 4]}, [10, 11])
+
+    assert isinstance(result, MetadataCollection)
+    assert list(result.index) == [10, 11]
+    assert result._collection is collection
