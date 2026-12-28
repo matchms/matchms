@@ -48,6 +48,12 @@ from ..builder_spectrum import SpectrumBuilder
             10,
             [30.0, 40.0, 50.0, 60.0, 70.0, 80.0],
         ],
+        [  # peaks at a distance of exactly mz_window are kept
+            [np.array([49, 50, 100, 150, 151], dtype="float"), np.array([10, 20, 100, 20, 10], dtype="float")],
+            1,
+            50,
+            [50.0, 100.0, 150.0],
+        ],
     ],
 )
 def test_remove_peaks_outside_top_k(peaks, k, mz_window, expected, as_collection):
