@@ -181,6 +181,9 @@ def test_interpret_pepmass_empty_spectrum():
         ["(981.54, None)", (981.54, None, None)],
         ["(981.54, 44, -2)", (981.54, 44, -2)],
         ["100.2", (100.2, None, None)],
+        ["981.54 1000", (981.54, 1000, None)],
+        ["981.54 1000 2+", (981.54, 1000, 2)],
+        ["  981.54\t1000 ", (981.54, 1000, None)],
         ["something_random", (None, None, None)],
     ],
 )
@@ -196,6 +199,20 @@ def test_interpret_pepmass_error_v0_22_0(input_pepmass, expected_results, as_col
     assert spectrum.get("precursor_mz") == expected_results[0]
     assert spectrum.get("precursor_intensity") == expected_results[1]
     assert spectrum.get("charge") == expected_results[2]
+
+
+@pytest.mark.parametrize("as_collection", [False, True], ids=["spectrum", "collection"])
+def test_interpret_pepmass_keeps_pepmass_that_cannot_be_read(as_collection):
+    spectrum_in = SpectrumBuilder().with_metadata({"pepmass": "something_random"}).build()
+
+    spectrum = run_filter_as_spectrum_or_collection(
+        interpret_pepmass,
+        spectrum_in,
+        as_collection,
+    )
+
+    assert spectrum.get("pepmass") == "something_random"
+    assert spectrum.get("precursor_mz") is None
 
 
 def test_load_pepmass_error_issue_452():

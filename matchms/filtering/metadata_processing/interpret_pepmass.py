@@ -120,6 +120,10 @@ def _interpret_pepmass_metadata(metadata):
         metadata["charge"] = charge
         logger.info("Added charge entry based on field 'pepmass'.")
 
+    if mz is None and intensity is None and charge is None:
+        logger.warning("Could not interpret pepmass %s, keeping it.", str(pepmass))
+        return metadata
+
     metadata.pop("pepmass", None)
     logger.info("Removed pepmass, since the information was added to other fields")
 
@@ -135,10 +139,15 @@ def _get_mz_intensity_charge(pepmass):
             if len(matches) == 1:
                 pepmass = matches[0].split(",")
             if len(matches) == 0:
-                try:
-                    pepmass = float(pepmass)
-                except ValueError:
-                    return None, None, None
+                # MGF style "PEPMASS=mz [intensity] [charge]", separated by whitespace
+                parts = pepmass.split()
+                if len(parts) > 1:
+                    pepmass = parts
+                else:
+                    try:
+                        pepmass = float(pepmass)
+                    except ValueError:
+                        return None, None, None
 
         length = len(pepmass)
         values = [None, None, None]

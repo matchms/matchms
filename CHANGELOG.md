@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## Unpublished
 
 ### Fixed
+- `interpret_pepmass` now reads the whitespace-separated MGF form of a pepmass string, such as `"981.54 1000"`, and no longer removes a pepmass entry it could not interpret.
 - Corrected wrong order of mz_power and intensity_power in `CosineBlink` [#1060](https://github.com/matchms/matchms/pull/1060).
 
 ## [1.0.0] - 2026-11-19
